@@ -13,7 +13,7 @@
 
   <properties>
     <java.version>21</java.version>
-    <intellij.version>2026.2.3</intellij.version>
+    <intellij.version>2026.3.0.1</intellij.version>
     <intellij.pluginName>Patrol Flutter</intellij.pluginName>
     <intellij.plugins>io.flutter</intellij.plugins>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
