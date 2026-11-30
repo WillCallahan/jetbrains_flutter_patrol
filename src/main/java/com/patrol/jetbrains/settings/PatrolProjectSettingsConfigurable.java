@@ -216,7 +216,7 @@ public final class PatrolProjectSettingsConfigurable implements SearchableConfig
     }
     VirtualFile file = LocalFileSystem.getInstance().findFileByPath(basePath + "/pubspec.yaml");
     if (file != null) {
-      FileEditorManager.getInstance(project).openFile(file, true);
+      FileEditorManager.getInstance(project).openFile(file);
       closeSettingsWindow();
     }
   }

@@ -78,7 +78,7 @@ public final class PatrolRunConfigurationEditor extends SettingsEditor<PatrolRun
   private final JComboBox<PatrolCommandMode> commandModeBox =
       new JComboBox<>(PatrolCommandMode.values());
   private final JBCheckBox diagnosticCheckBox = new JBCheckBox("Enable diagnostic logging");
-  private final EnvironmentVariablesComponent envComponent = new EnvironmentVariablesComponent();
+  private final EnvironmentVariablesComponent envComponent;
   private final Map<PatrolRunOption, Boolean> optionEnabled = new EnumMap<>(PatrolRunOption.class);
   private final Map<PatrolRunOption, JComponent> optionRows = new EnumMap<>(PatrolRunOption.class);
   private final Map<PatrolRunOption, JBCheckBox> optionToggleFields = new EnumMap<>(PatrolRunOption.class);
@@ -91,6 +91,11 @@ public final class PatrolRunConfigurationEditor extends SettingsEditor<PatrolRun
       new ActionLink("Modify options...", (java.awt.event.ActionListener) event -> showOptionsPopup());
   private com.intellij.openapi.project.Project project;
   private boolean targetsLoaded;
+
+  public PatrolRunConfigurationEditor(@NotNull com.intellij.openapi.project.Project project) {
+    this.project = project;
+    this.envComponent = new EnvironmentVariablesComponent(project);
+  }
 
   @Override
   protected void resetEditorFrom(@NotNull PatrolRunConfiguration configuration) {

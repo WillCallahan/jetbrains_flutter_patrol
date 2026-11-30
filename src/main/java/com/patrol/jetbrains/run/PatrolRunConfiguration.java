@@ -57,7 +57,7 @@ public final class PatrolRunConfiguration extends RunConfigurationBase<PatrolRun
 
   @Override
   public @NotNull PatrolRunConfigurationEditor getConfigurationEditor() {
-    return new PatrolRunConfigurationEditor();
+    return new PatrolRunConfigurationEditor(getProject());
   }
 
   @Override
